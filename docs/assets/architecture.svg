@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <rect width="1200" height="520" rx="28" fill="#f8fafc"/>
+  <style>text{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif}.title{font-size:34px;font-weight:800;fill:#0f172a}.label{font-size:22px;font-weight:700;fill:#0f172a}.small{font-size:17px;fill:#64748b}.node{fill:#fff;stroke:#dbe4ee;stroke-width:2}.blue{fill:#dbeafe;stroke:#2563eb}.green{fill:#dcfce7;stroke:#16a34a}.purple{fill:#ede9fe;stroke:#7c3aed}.orange{fill:#ffedd5;stroke:#f97316}</style>
+  <text x="60" y="64" class="title">Architecture: one converter core, three Agent-ready surfaces</text>
+  <rect x="70" y="130" width="220" height="100" rx="18" class="node blue"/><text x="132" y="176" class="label">CLI</text><text x="108" y="204" class="small">file / stdin</text>
+  <rect x="70" y="270" width="220" height="100" rx="18" class="node green"/><text x="110" y="316" class="label">HTTP API</text><text x="105" y="344" class="small">json / text / upload</text>
+  <rect x="70" y="410" width="220" height="80" rx="18" class="node purple"/><text x="126" y="458" class="label">MCP</text>
+  <rect x="470" y="205" width="290" height="150" rx="24" class="node"/><text x="515" y="266" class="label">Markdown Token</text><text x="527" y="300" class="small">markdown-it parser</text><text x="535" y="326" class="small">plugins + extensions</text>
+  <rect x="885" y="205" width="250" height="150" rx="24" class="node orange"/><text x="944" y="266" class="label">DOCX</text><text x="930" y="300" class="small">WordprocessingML</text><text x="954" y="326" class="small">ZIP package</text>
+  <path d="M290 180 C360 180 390 250 470 250" stroke="#2563eb" stroke-width="4" fill="none" marker-end="url(#a)"/>
+  <path d="M290 320 C370 320 390 300 470 300" stroke="#16a34a" stroke-width="4" fill="none" marker-end="url(#a)"/>
+  <path d="M290 450 C380 450 390 335 470 335" stroke="#7c3aed" stroke-width="4" fill="none" marker-end="url(#a)"/>
+  <path d="M760 280 L885 280" stroke="#f97316" stroke-width="5" fill="none" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+</svg>
