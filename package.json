@@ -1,0 +1,38 @@
+{
+  "name": "markdown-to-word-agent",
+  "version": "0.1.0",
+  "description": "Clean-room Markdown to DOCX converter with CLI, HTTP API and MCP server.",
+  "type": "module",
+  "bin": {
+    "md2word-agent": "./src/cli.js"
+  },
+  "scripts": {
+    "cli": "node src/cli.js",
+    "api": "node src/api.js",
+    "mcp": "node src/mcp.js",
+    "test": "node test/smoke.js",
+    "test:full": "node test/integration.js"
+  },
+  "keywords": [
+    "markdown",
+    "docx",
+    "word",
+    "cli",
+    "api",
+    "mcp"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "docx": "^9.5.1",
+    "express": "^5.1.0",
+    "jszip": "^3.10.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "multer": "^2.0.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {}
+}
