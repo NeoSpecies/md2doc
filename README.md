@@ -1,13 +1,11 @@
 <div align="center">
 
-<img src="docs/assets/hero.png" alt="markdown-to-word-agent hero" width="920" />
+<img src="docs/assets/hero.png" alt="md2doc hero" width="920" />
 
 # md2doc / markdown-to-word-agent
 
-**Turn Markdown into production-ready Word documents — from CLI, HTTP API, or MCP.**
-
-把 Markdown、技术报告、Agent 输出、知识库内容，一键转换成结构化 `.docx`。  
-不仅是“能转”，而是把表格、目录、脚注、公式、Mermaid、HTML、图片都纳入可测试的 Word 输出链路。
+**English** · Turn Markdown into production-ready Word documents — from CLI, HTTP API, or MCP.  
+**中文** · 将 Markdown 转换为可交付的 Word `.docx` 文档，并同时提供 CLI、HTTP API 与 MCP 三种入口。
 
 <p>
   <img alt="Node.js" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" />
@@ -21,64 +19,92 @@
 
 ---
 
-## Demo
+## Demo / 演示
 
 <p align="center">
   <img src="docs/assets/demo.gif" alt="Markdown to Word demo" width="920" />
 </p>
 
-> 一份 Markdown 输入，可以通过 CLI、HTTP API 或 MCP 被 Agent 调用，最终生成 Word 文档：标题、目录、表格、公式、脚注、Mermaid 图和 HTML 文本都走同一套转换内核。
+**English** · One Markdown input can be converted through CLI, HTTP API, or MCP into a Word document with headings, TOC, tables, formulas, footnotes, Mermaid diagrams, images, and HTML text.  
+**中文** · 同一份 Markdown 输入，可以通过 CLI、HTTP API 或 MCP 被转换为 Word 文档，支持标题、目录、表格、公式、脚注、Mermaid 图、图片与 HTML 文本。
 
 ---
 
-## Why this project
+## Why this project / 为什么做这个项目
 
-很多 Markdown → Word 工具只解决“文本搬运”，但真实的报告生产会遇到更麻烦的问题：
+**English**
 
-- Agent 输出里有复杂表格，Word 里容易错列、挤压、不美观。
-- 技术文档里有脚注、公式、目录、代码块、Mermaid 图。
-- 自动化系统既需要 CLI，也需要 API，还需要 MCP 直接给 Agent 调用。
-- 只看“生成成功”不够，还要解包 `.docx` 检查 Word 内部结构和 Markdown 残留。
+Most Markdown-to-Word tools solve only basic text conversion. Real report-generation workflows are harder:
 
-`md2doc` 的目标是：**做一个 Agent-native 的 Markdown to Word 转换器**。
+- Agent outputs often contain complex tables that become ugly or misaligned in Word.
+- Technical documents need footnotes, formulas, TOC, code blocks, Mermaid diagrams, and HTML fragments.
+- Automation systems need more than a web UI: they need CLI, HTTP API, and MCP.
+- “Generated successfully” is not enough; DOCX internals should be testable and Markdown residue should be detectable.
+
+**中文**
+
+很多 Markdown 转 Word 工具只解决“文本搬运”。真实的报告生成场景更复杂：
+
+- Agent 输出经常包含复杂表格，进入 Word 后容易错列、挤压、不美观。
+- 技术文档会包含脚注、公式、目录、代码块、Mermaid 图和 HTML 片段。
+- 自动化系统不只需要网页，还需要 CLI、HTTP API 与 MCP。
+- 只看“生成成功”不够，还需要能检查 DOCX 内部结构，并扫描 Markdown 残留。
+
+`md2doc` aims to be an **Agent-native Markdown-to-Word converter**.  
+`md2doc` 的目标是成为一个 **面向 Agent 工作流的 Markdown 转 Word 转换器**。
 
 ---
 
-## Features
+## Features / 功能亮点
 
 <table>
 <tr>
 <td width="33%">
 
-### Agent-ready
+### Agent-ready / 面向 Agent
 
-- CLI 文件 / stdin 输入
-- HTTP JSON / text / multipart
-- MCP Server 工具暴露
-- 统一转换核心
-
-</td>
-<td width="33%">
-
-### Rich Markdown
-
-- Heading / list / quote / code
-- Enhanced table layout
-- Footnotes / TOC
-- Basic Office Math
-- Mermaid SVG + PNG fallback
-- HTML inline / block text
+- CLI file / stdin input  
+  CLI 文件 / 标准输入
+- HTTP JSON / text / multipart  
+  HTTP JSON / 文本 / 文件上传
+- MCP Server tools  
+  MCP 工具暴露
+- One shared converter core  
+  统一转换内核
 
 </td>
 <td width="33%">
 
-### Trustable output
+### Rich Markdown / 丰富语法
 
-- Full integration tests
-- DOCX ZIP structure checks
-- Word XML assertions
-- Markdown residue scanning
-- All-tags sample document
+- Headings / lists / quotes / code  
+  标题 / 列表 / 引用 / 代码
+- Enhanced table layout  
+  增强表格布局
+- Footnotes / TOC  
+  脚注 / 目录
+- Basic Office Math  
+  基础 Office 公式
+- Mermaid SVG + PNG fallback  
+  Mermaid SVG + PNG 兜底
+- HTML inline / block text  
+  HTML 行内 / 块级文本
+
+</td>
+<td width="33%">
+
+### Trustable output / 可信输出
+
+- Full integration tests  
+  完整集成测试
+- DOCX ZIP structure checks  
+  DOCX 包结构检查
+- Word XML assertions  
+  Word XML 断言
+- Markdown residue scanning  
+  Markdown 残留扫描
+- All-tags sample document  
+  全量标签样例文档
 
 </td>
 </tr>
@@ -86,49 +112,50 @@
 
 ---
 
-## Architecture
+## Architecture / 架构
 
 <p align="center">
   <img src="docs/assets/architecture.svg" alt="md2doc architecture" width="920" />
 </p>
 
-The conversion pipeline is:
+**English** · One converter core serves three Agent-ready surfaces: CLI, HTTP API, and MCP.  
+**中文** · 一个转换核心，同时服务 CLI、HTTP API 与 MCP 三种 Agent 可调用入口。
 
 ```text
-Markdown file / text
+Markdown file / text        Markdown 文件 / 文本
         ↓
-markdown-it token stream
+markdown-it token stream    markdown-it token 流
         ↓
-WordprocessingML mapping
+WordprocessingML mapping    WordprocessingML 映射
         ↓
-DOCX zip package
+DOCX zip package            DOCX 文档包
         ↓
-CLI / HTTP API / MCP
+CLI / HTTP API / MCP        CLI / HTTP API / MCP
 ```
 
 ---
 
-## Quick Start
+## Quick Start / 快速开始
 
-### 1. Install
+### 1. Install / 安装
 
 ```bash
 npm install
 ```
 
-### 2. Convert a Markdown file
+### 2. Convert a Markdown file / 转换 Markdown 文件
 
 ```bash
 node src/cli.js test/sample.md -o test/sample.docx
 ```
 
-### 3. Convert from stdin
+### 3. Convert from stdin / 从标准输入转换
 
 ```bash
 node src/cli.js --stdin -o output.docx < test/sample.md
 ```
 
-### 4. Run the full all-tags demo
+### 4. Run the all-tags demo / 运行全量标签演示
 
 ```bash
 node src/cli.js test/all-tags.md -o test/all-tags.docx
@@ -136,21 +163,21 @@ node src/cli.js test/all-tags.md -o test/all-tags.docx
 
 ---
 
-## HTTP API
+## HTTP API / HTTP 接口
 
-Start server:
+### Start server / 启动服务
 
 ```bash
 npm run api
 ```
 
-Health check:
+### Health check / 健康检查
 
 ```bash
 curl http://localhost:8787/health
 ```
 
-Convert JSON payload:
+### Convert JSON payload / 转换 JSON 请求
 
 ```bash
 curl -X POST http://localhost:8787/convert \
@@ -159,7 +186,7 @@ curl -X POST http://localhost:8787/convert \
   --output hello.docx
 ```
 
-Convert Markdown body:
+### Convert Markdown body / 转换 Markdown 请求体
 
 ```bash
 curl -X POST http://localhost:8787/convert \
@@ -168,7 +195,7 @@ curl -X POST http://localhost:8787/convert \
   --output sample.docx
 ```
 
-Upload Markdown file:
+### Upload Markdown file / 上传 Markdown 文件
 
 ```bash
 curl -X POST http://localhost:8787/convert \
@@ -179,15 +206,15 @@ curl -X POST http://localhost:8787/convert \
 
 ---
 
-## MCP Server
+## MCP Server / MCP 服务
 
-Start MCP server:
+### Start MCP server / 启动 MCP 服务
 
 ```bash
 npm run mcp
 ```
 
-MCP client config example:
+### MCP client config / MCP 客户端配置
 
 ```json
 {
@@ -200,104 +227,105 @@ MCP client config example:
 }
 ```
 
-Exposed tools:
+### Exposed tools / 暴露工具
 
-| Tool | Description |
+| Tool / 工具 | Description / 说明 |
 | --- | --- |
-| `convert_markdown_to_docx(markdown, outputPath, title?, pageNumbers?)` | Convert Markdown text to DOCX |
-| `convert_markdown_file_to_docx(inputPath, outputPath?, title?, pageNumbers?)` | Convert local Markdown file to DOCX |
+| `convert_markdown_to_docx(markdown, outputPath, title?, pageNumbers?)` | Convert Markdown text to DOCX / 将 Markdown 文本转换为 DOCX |
+| `convert_markdown_file_to_docx(inputPath, outputPath?, title?, pageNumbers?)` | Convert a local Markdown file to DOCX / 将本地 Markdown 文件转换为 DOCX |
 
 ---
 
-## Markdown Support Matrix
+## Markdown Support Matrix / Markdown 支持矩阵
 
-| Syntax | Status | Word output |
+| Syntax / 语法 | Status / 状态 | Word output / Word 输出 |
 | --- | --- | --- |
-| H1-H6 headings | Full | Word Heading 1-6 styles |
-| Paragraphs | Full | Standard Word paragraphs |
-| Bold / italic / strikethrough | Full | Word text runs |
-| Inline code | Full | Monospace text run |
-| Links / auto links | Full | External hyperlinks |
-| Soft / hard breaks | Supported | Word line breaks |
-| Unordered / ordered lists | Supported | Word numbering system |
-| Nested lists | Supported | Up to 9 levels |
-| Task lists | Partial | Rendered as normal list text, not native checkbox controls |
-| Blockquote | Supported | Left border + light background |
-| Horizontal rule | Supported | Word paragraph bottom border |
-| Fenced / indented code block | Supported | Monospace code paragraphs |
-| GFM tables | Enhanced | Fixed layout, estimated column widths, borders, header shading, zebra rows |
-| Table alignment | Enhanced | Left / center / right alignment from Markdown table syntax |
-| Local images | Supported | Embedded into DOCX media |
-| Remote images | Partial | Rendered as hint text; no downloading yet |
-| Footnotes | Supported | Word footnote references + `word/footnotes.xml` |
-| TOC | Supported | Native Word complex TOC field with cached entries and `updateFields` |
-| Basic math | Basic | `$E=mc^2$`, `$a_i$`, `$\\frac{1}{2}$` to Office Math |
-| Mermaid diagrams | Basic | Common `graph/flowchart TD/LR` node-arrow diagrams to SVG + PNG fallback |
-| HTML inline | Supported | `strong/b`, `em/i`, `del/s/strike`, `code/kbd`, `a href` semantics |
-| HTML block | Basic | `p/div/br/ul/li` to Word paragraphs / text |
-| Definition list / mark highlight | Not yet | Future plugin + Word mapping |
+| H1-H6 headings / H1-H6 标题 | Full / 完整支持 | Word Heading 1-6 styles / Word 标题样式 |
+| Paragraphs / 段落 | Full / 完整支持 | Standard Word paragraphs / 标准 Word 段落 |
+| Bold / italic / strikethrough / 加粗、斜体、删除线 | Full / 完整支持 | Word text runs / Word 文本样式 |
+| Inline code / 行内代码 | Full / 完整支持 | Monospace text run / 等宽字体 |
+| Links / auto links / 链接、自动链接 | Full / 完整支持 | External hyperlinks / 外部超链接 |
+| Soft / hard breaks / 软换行、硬换行 | Supported / 支持 | Word line breaks / Word 换行 |
+| Unordered / ordered lists / 无序、有序列表 | Supported / 支持 | Word numbering system / Word 编号系统 |
+| Nested lists / 嵌套列表 | Supported / 支持 | Up to 9 levels / 最多 9 级 |
+| Task lists / 任务列表 | Partial / 部分支持 | Normal list text, not native checkboxes / 普通列表文本，非原生复选框 |
+| Blockquote / 引用 | Supported / 支持 | Left border + light background / 左边框 + 浅色背景 |
+| Horizontal rule / 水平线 | Supported / 支持 | Paragraph bottom border / 段落底边框 |
+| Code block / 代码块 | Supported / 支持 | Monospace code paragraphs / 等宽代码段落 |
+| GFM tables / GFM 表格 | Enhanced / 增强支持 | Fixed layout, column widths, borders, header shading, zebra rows / 固定布局、列宽、边框、表头底色、斑马纹 |
+| Table alignment / 表格对齐 | Enhanced / 增强支持 | Left / center / right alignment / 左、中、右对齐 |
+| Local images / 本地图片 | Supported / 支持 | Embedded into DOCX media / 嵌入 DOCX 媒体资源 |
+| Remote images / 远程图片 | Partial / 部分支持 | Hint text only; no downloading yet / 输出提示文本，暂不下载 |
+| Footnotes / 脚注 | Supported / 支持 | Word footnote references + `word/footnotes.xml` / Word 脚注引用与定义 |
+| TOC / 目录 | Supported / 支持 | Native Word complex TOC field with cached entries and `updateFields` / Word 原生复杂目录域，带缓存项并开启自动更新 |
+| Basic math / 基础公式 | Basic / 基础支持 | `$E=mc^2$`, `$a_i$`, `$\\frac{1}{2}$` to Office Math / 基础公式转 Office Math |
+| Mermaid diagrams / Mermaid 图 | Basic / 基础支持 | Common `graph/flowchart TD/LR` diagrams to SVG + PNG fallback / 常见流程图转 SVG + PNG 兜底 |
+| HTML inline / HTML 行内 | Supported / 支持 | Common inline semantic tags / 常见行内语义标签 |
+| HTML block / HTML 块级 | Basic / 基础支持 | `p/div/br/ul/li` to Word text / 基础块级标签转 Word 文本 |
+| Definition list / mark highlight / 定义列表、mark 高亮 | Not yet / 暂不支持 | Future plugin + Word mapping / 后续通过插件和 Word 映射增强 |
 
 ---
 
-## Testing
+## Testing / 测试
 
-Smoke test:
+### Smoke test / 冒烟测试
 
 ```bash
 npm test
 ```
 
-Full integration test:
+### Full integration test / 完整集成测试
 
 ```bash
 npm run test:full
 ```
 
-All-tags conversion sample:
+### All-tags conversion sample / 全量标签样例转换
 
 ```bash
 node src/cli.js test/all-tags.md -o test/all-tags.docx
 ```
 
-The full test suite covers:
+### Test coverage / 测试覆盖
 
-- Core Markdown → DOCX Buffer conversion
-- Markdown file conversion
-- CLI file input
-- CLI stdin input
-- HTTP API JSON request
-- HTTP API `text/markdown` request
-- HTTP API multipart upload
-- MCP tool listing and tool calls
-- DOCX file header and size checks
-- `word/document.xml` Markdown residue scanning
-- Table layout XML checks
-- Footnotes, TOC, `updateFields`, Office Math, Mermaid SVG + PNG fallback and HTML text checks
+- Core Markdown → DOCX Buffer conversion / 核心 Markdown 到 DOCX Buffer 转换
+- Markdown file conversion / Markdown 文件转换
+- CLI file input / CLI 文件输入
+- CLI stdin input / CLI 标准输入
+- HTTP API JSON request / HTTP API JSON 请求
+- HTTP API `text/markdown` request / HTTP API Markdown 文本请求
+- HTTP API multipart upload / HTTP API 文件上传
+- MCP tool listing and tool calls / MCP 工具列表与调用
+- DOCX file header and size checks / DOCX 文件头与体积检查
+- `word/document.xml` Markdown residue scanning / `word/document.xml` Markdown 残留扫描
+- Table layout XML checks / 表格布局 XML 检查
+- Footnotes, TOC, `updateFields`, Office Math, Mermaid SVG + PNG fallback, HTML text checks / 脚注、目录、自动更新域、公式、Mermaid、HTML 检查
 
 ---
 
-## Samples
+## Samples / 样例
 
-| File | Purpose |
+| File / 文件 | Purpose / 用途 |
 | --- | --- |
-| `test/sample.md` | Basic smoke sample |
-| `test/markdown-support.md` | Markdown support matrix sample |
-| `test/enhanced.md` | Enhanced syntax sample |
-| `test/all-tags.md` | Full all-tags stress sample |
+| `test/sample.md` | Basic smoke sample / 基础冒烟样例 |
+| `test/markdown-support.md` | Markdown support matrix sample / Markdown 支持矩阵样例 |
+| `test/enhanced.md` | Enhanced syntax sample / 增强语法样例 |
+| `test/all-tags.md` | Full all-tags stress sample / 全量标签压力测试样例 |
 
-Generated `.docx` files are ignored by default to keep the repository clean.
+Generated `.docx` files are ignored by default to keep the repository clean.  
+生成的 `.docx` 默认被 `.gitignore` 忽略，避免仓库堆积二进制产物。
 
 ---
 
-## Project Structure
+## Project Structure / 项目结构
 
 ```text
 .
 ├── src
-│   ├── api.js          # HTTP API server
-│   ├── cli.js          # CLI entry
-│   ├── converter.js    # Markdown → DOCX core
-│   └── mcp.js          # MCP server
+│   ├── api.js          # HTTP API server / HTTP 服务
+│   ├── cli.js          # CLI entry / CLI 入口
+│   ├── converter.js    # Markdown → DOCX core / 转换核心
+│   └── mcp.js          # MCP server / MCP 服务
 ├── test
 │   ├── all-tags.md
 │   ├── enhanced.md
@@ -314,27 +342,47 @@ Generated `.docx` files are ignored by default to keep the repository clean.
 
 ---
 
-## Known Limits
+## Known Limits / 已知限制
 
-- Mermaid support is not the official Mermaid layout engine yet. It currently renders common flowchart node-arrow diagrams visibly.
-- Math support is a practical subset, not a full LaTeX parser.
-- Remote images are not downloaded yet.
-- HTML support focuses on text semantics, not CSS layout recreation.
-- Task lists do not create native Word checkbox controls yet.
+- Mermaid support is not the official Mermaid layout engine yet; it currently renders common flowchart node-arrow diagrams visibly.  
+  Mermaid 当前不是官方完整布局引擎；目前支持常见流程图节点箭头的可见渲染。
 
----
+- Math support is a practical subset, not a full LaTeX parser.  
+  数学公式是实用子集，不是完整 LaTeX parser。
 
-## Roadmap
+- Remote images are not downloaded yet.  
+  远程图片暂不下载。
 
-- Official Mermaid rendering via browser / mermaid-cli pipeline
-- Full LaTeX parser to Office MathML
-- Remote image downloading with cache and dimension detection
-- Word template support: cover, header, footer, theme
-- Native task checkbox controls
-- Browser preview UI
+- HTML support focuses on text semantics, not CSS layout recreation.  
+  HTML 支持偏文本语义，不还原复杂 CSS 布局。
+
+- Task lists do not create native Word checkbox controls yet.  
+  任务列表暂不生成 Word 原生复选框控件。
 
 ---
 
-## License
+## Roadmap / 路线图
+
+- Official Mermaid rendering via browser / mermaid-cli pipeline  
+  接入浏览器或 mermaid-cli，实现官方 Mermaid 渲染链路
+
+- Full LaTeX parser to Office MathML  
+  完整 LaTeX parser 到 Office MathML
+
+- Remote image downloading with cache and dimension detection  
+  远程图片下载、缓存与尺寸识别
+
+- Word template support: cover, header, footer, theme  
+  Word 模板支持：封面、页眉、页脚、主题
+
+- Native task checkbox controls  
+  Word 原生任务复选框控件
+
+- Browser preview UI  
+  浏览器实时预览界面
+
+---
+
+## License / 许可证
 
 MIT
