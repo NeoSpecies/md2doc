@@ -208,31 +208,90 @@ curl -X POST http://localhost:8787/convert \
 
 ## MCP Server / MCP 服务
 
+**English** · The MCP server is designed for direct Agent usage: agents can discover capabilities, convert Markdown text or files, batch convert reports, and validate generated DOCX files.  
+**中文** · MCP 服务专门面向 Agent 直接调用：Agent 可以发现能力、转换 Markdown 文本或文件、批量转换报告，并校验生成的 DOCX。
+
 ### Start MCP server / 启动 MCP 服务
 
 ```bash
 npm run mcp
 ```
 
+If installed as a package, you can also use the MCP binary:  
+如果作为 npm 包安装，也可以直接使用 MCP 二进制入口：
+
+```bash
+md2doc-mcp
+```
+
 ### MCP client config / MCP 客户端配置
+
+Local source checkout / 本地源码目录：
 
 ```json
 {
   "mcpServers": {
-    "markdown-to-word-agent": {
+    "md2doc": {
       "command": "node",
-      "args": ["/ABSOLUTE/PATH/markdown-to-word-agent/src/mcp.js"]
+      "args": ["/ABSOLUTE/PATH/markdown-to-word-agent/src/mcp.js"],
+      "env": {
+        "MD2DOC_OUTPUT_DIR": "/ABSOLUTE/PATH/md2doc-output"
+      }
     }
   }
 }
 ```
 
-### Exposed tools / 暴露工具
+Package-style command / 包命令方式：
+
+```json
+{
+  "mcpServers": {
+    "md2doc": {
+      "command": "md2doc-mcp",
+      "env": {
+        "MD2DOC_OUTPUT_DIR": "/ABSOLUTE/PATH/md2doc-output"
+      }
+    }
+  }
+}
+```
+
+### Agent-facing tools / 面向 Agent 的工具
 
 | Tool / 工具 | Description / 说明 |
 | --- | --- |
-| `convert_markdown_to_docx(markdown, outputPath, title?, pageNumbers?)` | Convert Markdown text to DOCX / 将 Markdown 文本转换为 DOCX |
-| `convert_markdown_file_to_docx(inputPath, outputPath?, title?, pageNumbers?)` | Convert a local Markdown file to DOCX / 将本地 Markdown 文件转换为 DOCX |
+| `convert_markdown_to_docx(markdown, outputPath?, filename?, title?, pageNumbers?, validate?)` | Convert Markdown text to DOCX; `outputPath` is optional and the result includes validation JSON / 将 Markdown 文本转换为 DOCX；`outputPath` 可选，返回结构化校验结果 |
+| `convert_markdown_file_to_docx(inputPath, outputPath?, title?, pageNumbers?, validate?)` | Convert a local Markdown file to DOCX and resolve relative images from the file directory / 转换本地 Markdown 文件，并从文件目录解析相对图片 |
+| `convert_batch_markdown_files_to_docx(inputPaths, outputDir?, pageNumbers?, validate?)` | Batch convert multiple Markdown files for Agent report pipelines / 批量转换多份 Markdown，适合 Agent 报告流水线 |
+| `validate_docx(docxPath, requireNoMarkdownResidue?)` | Validate DOCX package structure, Word XML, media, TOC, footnotes, math, Mermaid and Markdown residue / 校验 DOCX 包结构、Word XML、媒体、目录、脚注、公式、Mermaid 与 Markdown 残留 |
+
+### Resources and prompts / 资源与提示词
+
+| Type / 类型 | Name / 名称 | Purpose / 用途 |
+| --- | --- | --- |
+| Resource / 资源 | `md2doc://capabilities` | Machine-readable capability list for agents / 面向 Agent 的机器可读能力清单 |
+| Resource template / 资源模板 | `md2doc://sample/{name}` | Built-in Markdown samples, e.g. `basic`, `agent-report` / 内置 Markdown 样例，如 `basic`、`agent-report` |
+| Prompt / 提示词 | `convert_report_to_docx` | Reusable instruction for converting final Agent reports / 可复用的 Agent 报告转 Word 指令 |
+
+### Example tool result / 工具返回示例
+
+```json
+{
+  "ok": true,
+  "path": "/ABSOLUTE/PATH/report.docx",
+  "filename": "report.docx",
+  "bytes": 42811,
+  "validation": {
+    "ok": true,
+    "checks": {
+      "zipPackage": true,
+      "hasDocumentXml": true,
+      "noMarkdownResidue": true
+    }
+  }
+}
+```
 
 ---
 
@@ -325,7 +384,7 @@ Generated `.docx` files are ignored by default to keep the repository clean.
 │   ├── api.js          # HTTP API server / HTTP 服务
 │   ├── cli.js          # CLI entry / CLI 入口
 │   ├── converter.js    # Markdown → DOCX core / 转换核心
-│   └── mcp.js          # MCP server / MCP 服务
+│   └── mcp.js          # Agent-friendly MCP server / 面向 Agent 的 MCP 服务
 ├── test
 │   ├── all-tags.md
 │   ├── enhanced.md

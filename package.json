@@ -1,9 +1,11 @@
 {
   "name": "markdown-to-word-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Clean-room Markdown to DOCX converter with CLI, HTTP API and MCP server.",
   "type": "module",
   "bin": {
+    "md2doc": "./src/cli.js",
+    "md2doc-mcp": "./src/mcp.js",
     "md2word-agent": "./src/cli.js"
   },
   "scripts": {

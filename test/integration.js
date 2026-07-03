@@ -141,14 +141,32 @@ async function testMcpTools() {
   try {
     const tools = await client.listTools();
     const names = tools.tools.map((tool) => tool.name).sort();
-    assert.deepEqual(names, ["convert_markdown_file_to_docx", "convert_markdown_to_docx"]);
+    assert.deepEqual(names, [
+      "convert_batch_markdown_files_to_docx",
+      "convert_markdown_file_to_docx",
+      "convert_markdown_to_docx",
+      "validate_docx"
+    ]);
+
+    const resources = await client.listResources();
+    assert.ok(resources.resources.some((resource) => resource.uri === "md2doc://capabilities"), "MCP capabilities resource should exist");
+    const capabilities = await client.readResource({ uri: "md2doc://capabilities" });
+    assert.match(capabilities.contents?.[0]?.text ?? "", /convert_batch_markdown_files_to_docx/);
+
+    const prompts = await client.listPrompts();
+    assert.ok(prompts.prompts.some((prompt) => prompt.name === "convert_report_to_docx"), "MCP conversion prompt should exist");
+    const prompt = await client.getPrompt({ name: "convert_report_to_docx", arguments: { outputPath: path.join(outDir, "prompt.docx") } });
+    assert.match(prompt.messages?.[0]?.content?.text ?? "", /validate_docx/);
 
     const directTarget = path.join(outDir, "mcp-direct.docx");
     const directResult = await client.callTool({
       name: "convert_markdown_to_docx",
       arguments: { markdown, outputPath: directTarget, title: "MCP Direct" }
     });
-    assert.match(directResult.content?.[0]?.text ?? "", /DOCX written:/);
+    const directPayload = JSON.parse(directResult.content?.[0]?.text ?? "{}");
+    assert.equal(directPayload.ok, true);
+    assert.equal(directPayload.path, directTarget);
+    assert.equal(directPayload.validation.checks.zipPackage, true);
     await assertDocxFile(directTarget, "mcp-direct");
 
     const fileTarget = path.join(outDir, "mcp-file.docx");
@@ -156,8 +174,28 @@ async function testMcpTools() {
       name: "convert_markdown_file_to_docx",
       arguments: { inputPath: samplePath, outputPath: fileTarget, title: "MCP File" }
     });
-    assert.match(fileResult.content?.[0]?.text ?? "", /DOCX written:/);
+    const filePayload = JSON.parse(fileResult.content?.[0]?.text ?? "{}");
+    assert.equal(filePayload.ok, true);
+    assert.equal(filePayload.path, fileTarget);
     await assertDocxFile(fileTarget, "mcp-file");
+
+    const batchDir = path.join(outDir, "mcp-batch");
+    const batchResult = await client.callTool({
+      name: "convert_batch_markdown_files_to_docx",
+      arguments: { inputPaths: [samplePath], outputDir: batchDir }
+    });
+    const batchPayload = JSON.parse(batchResult.content?.[0]?.text ?? "{}");
+    assert.equal(batchPayload.ok, true);
+    assert.equal(batchPayload.count, 1);
+    await assertDocxFile(path.join(batchDir, "sample.docx"), "mcp-batch");
+
+    const validationResult = await client.callTool({
+      name: "validate_docx",
+      arguments: { docxPath: directTarget }
+    });
+    const validationPayload = JSON.parse(validationResult.content?.[0]?.text ?? "{}");
+    assert.equal(validationPayload.ok, true);
+    assert.equal(validationPayload.validation.checks.zipPackage, true);
   } finally {
     await client.close();
   }
